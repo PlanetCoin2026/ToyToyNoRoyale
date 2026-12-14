@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ToyToyNoRoyale: Meme-Projekt im Ödland. Skull, Hamster und die Community.">
+  <meta name="description" content="ToyToyNoRoyale: Fun-Memecoin und Meme-Projekt im Ödland. Skull, Hamster und die Community.">
   <title>ToyToyNoRoyale</title>
   <style>
     :root {
@@ -27,7 +27,11 @@
       content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
       background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%);
     }
-    nav, header, section, footer { position:relative; z-index:2; }
+    nav, header, section, footer, .fun-strip { position:relative; z-index:2; }
+
+    .fun-strip { z-index:30; background:#2a0d05; color:#ffcf9a; text-align:center; font-size:.8rem; letter-spacing:1.5px; text-transform:uppercase; padding:7px 4vw; border-bottom:1px solid var(--blood); }
+    .fun-strip strong { color:var(--fire); }
+    .fun-badge { display:inline-block; margin:0 0 18px; padding:5px 16px; border:2px solid var(--ember); color:var(--ember); font-weight:800; letter-spacing:3px; text-transform:uppercase; font-size:.8rem; box-shadow:0 0 16px rgba(255,179,0,.4); }
 
     nav { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:12px 6vw; background:rgba(7,5,4,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
     .brand { font-family:Impact,"Arial Black",sans-serif; font-size:1.25rem; letter-spacing:2px; text-transform:uppercase; color:var(--fire); text-shadow:0 0 12px rgba(255,106,0,.7); }
@@ -41,11 +45,11 @@
     .hero-banner img.cover { width:100%; height:100%; object-fit:cover; object-position:50% 40%; display:block; }
     .hero-banner::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(7,5,4,.35) 0%, transparent 30%, transparent 60%, rgba(7,5,4,.95) 100%); pointer-events:none; }
     .hero-content { position:relative; margin-top:-70px; padding:0 6vw; z-index:3; }
-    .logo-frame { display:inline-block; background:#bdbdbd; padding:6px; border:3px solid #000; box-shadow:0 0 0 2px var(--fire), 0 0 40px rgba(255,106,0,.55); transform:rotate(-2deg); }
+    .logo-frame { display:inline-block; background:#bdbdbd; padding:6px; border:3px solid #000; box-shadow:0 0 0 2px var(--fire), 0 0 40px rgba(255,106,0,.55); transform:rotate(-2deg); margin-bottom:18px; }
     .logo-frame img { display:block; width:min(190px,40vw); }
     .hero h1 {
       font-family:Impact,"Arial Black",sans-serif; text-transform:uppercase; letter-spacing:4px;
-      font-size:clamp(2.4rem,9vw,5.6rem); margin:26px 0 8px; color:var(--text);
+      font-size:clamp(2.4rem,9vw,5.6rem); margin:10px 0 8px; color:var(--text);
       text-shadow:0 0 8px var(--fire), 0 0 28px var(--blood), 3px 3px 0 #000;
       animation:flicker 5s infinite;
     }
@@ -94,7 +98,7 @@
     .videos video { width:100%; background:#000; border:1px solid var(--line); box-shadow:0 0 24px rgba(0,0,0,.8); }
 
     .notice { background:rgba(196,18,31,.12); border:2px dashed var(--blood); padding:22px; color:#ffcdb0; }
-    .notice strong { color:var(--blood); text-transform:uppercase; letter-spacing:2px; }
+    .notice strong { color:var(--blood); text-transform:uppercase; letter-spacing:1px; }
 
     .links { display:flex; flex-wrap:wrap; gap:14px; }
     .links a { padding:13px 26px; background:var(--card); border:1px solid var(--line); text-decoration:none; text-transform:uppercase; letter-spacing:2px; font-size:.9rem; }
@@ -108,6 +112,7 @@
       .char .pic { height:340px; }
       .hero-banner { height:300px; }
       .hero-banner img.cover { object-position:52% 40%; }
+      .fun-strip { font-size:.68rem; letter-spacing:1px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero h1 { animation:none; }
@@ -118,6 +123,8 @@
 <body>
 
   <canvas id="embers"></canvas>
+
+  <div class="fun-strip"><strong>Fun-Memecoin:</strong> reines Spaß- und Meme-Projekt. Kein Finanzprodukt, keine Anlageberatung, kein Wertversprechen.</div>
 
   <nav>
     <div class="brand">ToyToyNoRoyale</div>
@@ -137,6 +144,118 @@
       <div class="logo-frame">
         <img src="images/Logo-2.jpg" alt="Logo von ToyToyNoRoyale: Totenkopf mit Hut und gekreuzten Schwertern">
       </div>
+      <br>
+      <span class="fun-badge">Fun-Memecoin &middot; nur zum Spaß</span>
       <h1>ToyToyNoRoyale</h1>
       <p class="tagline">Willkommen im Ödland</p>
-      <p>[Ein
+      <p>[Ein Satz, worum es bei eurem Meme-Projekt geht.]</p>
+      <a class="btn" href="#figuren">Die Überlebenden</a>
+    </div>
+  </header>
+
+  <section id="figuren">
+    <h2>Die Überlebenden</h2>
+    <p class="sub">Die Hauptakteure im Ödland</p>
+    <div class="chars">
+      <article class="char">
+        <div class="pic"><img src="images/1.jpg" alt="Skull, Hauptfigur mit zwei leuchtenden Schwertern"></div>
+        <div class="info">
+          <h3>[Skull]</h3>
+          <p>[Kurze Beschreibung: Wer ist Skull?]</p>
+          <span class="tag">Hauptfigur</span>
+        </div>
+      </article>
+      <article class="char">
+        <div class="pic"><img src="images/Hamster-4bein001.jpg" alt="Der kleine rote Hamster"></div>
+        <div class="info">
+          <h3>[Hamster klein]</h3>
+          <p>[Kurze Beschreibung.]</p>
+          <span class="tag">Hamster</span>
+        </div>
+      </article>
+      <article class="char">
+        <div class="pic"><img src="images/Scharlachrote-Fuchsdame-mit-Narbenauge.jpg" alt="Der große rote Hamster mit Narbe am Auge"></div>
+        <div class="info">
+          <h3>[Hamster groß]</h3>
+          <p>[Kurze Beschreibung.]</p>
+          <span class="tag">Hamster</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projekt">
+    <h2>Das Projekt</h2>
+    <p class="sub">Was bleibt, wenn alles brennt</p>
+    <div class="grid">
+      <div class="card"><h3>Die Idee</h3><p>[Wie ist das Meme entstanden?]</p></div>
+      <div class="card"><h3>Die Community</h3><p>[Wer macht mit?]</p></div>
+      <div class="card"><h3>Das Team</h3><p>[Wer steckt dahinter, zum Beispiel ihr und Fipsy?]</p></div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Videos</h2>
+    <p class="sub">Aufzeichnungen aus dem Ödland</p>
+    <div class="videos">
+      <video controls preload="metadata"><source src="videos/clip1.mp4" type="video/mp4"></video>
+      <video controls preload="metadata"><source src="videos/clip2.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <section id="hinweis">
+    <div class="notice">
+      <strong>Wichtiger Hinweis:</strong> ToyToyNoRoyale ist ein reiner <strong>Fun-Memecoin</strong> und ein Unterhaltungs- und Meme-Projekt. Es ist kein Finanzprodukt, keine Geldanlage und keine Anlageberatung. Diese Seite ist kein Angebot zum Kauf von Kryptowerten, und es gibt keine Gewinn-, Rendite- oder Wertversprechen. Kryptowerte sind hochspekulativ, ein Totalverlust ist möglich. Kaufe nichts, was du dir nicht leisten kannst zu verlieren.
+    </div>
+  </section>
+
+  <section id="community">
+    <h2>Community</h2>
+    <p class="sub">Schließ dich den Überlebenden an</p>
+    <div class="links">
+      <a href="#">Twitch</a>
+      <a href="#">Discord</a>
+      <a href="#">X</a>
+      <a href="#">TikTok</a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <p>ToyToyNoRoyale ist ein Fun-Memecoin. Kein Finanzprodukt, keine Anlageberatung. Kontakt: <a href="mailto:PlanetCoin2026@proton.me">PlanetCoin2026@proton.me</a></p>
+    <p>&copy; 2026 ToyToyNoRoyale</p>
+  </footer>
+
+  <script>
+    (function () {
+      var c = document.getElementById("embers");
+      if (!c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var x = c.getContext("2d"), w, h, p = [];
+      function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
+      size(); addEventListener("resize", size);
+      function make(init) {
+        return { x: Math.random() * w, y: init ? Math.random() * h : h + 10,
+                 r: Math.random() * 2.2 + .5, s: Math.random() * 1 + .3,
+                 d: Math.random() * 1.2 - .6, a: Math.random() * .7 + .2 };
+      }
+      for (var i = 0; i < 60; i++) p.push(make(true));
+      function loop() {
+        x.clearRect(0, 0, w, h);
+        for (var i = 0; i < p.length; i++) {
+          var e = p[i];
+          e.y -= e.s; e.x += e.d + Math.sin(e.y / 40) * .3;
+          if (e.y < -10) p[i] = make(false);
+          x.beginPath();
+          x.fillStyle = "rgba(255," + (100 + Math.floor(e.a * 120)) + ",20," + e.a + ")";
+          x.shadowColor = "#ff6a00"; x.shadowBlur = 8;
+          x.arc(e.x, e.y, e.r, 0, 6.283); x.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+
+</body>
+</html>
