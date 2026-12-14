@@ -3,65 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ToyToyNoRoyale: ein Meme-Projekt mit Skull, Hamster und der Community.">
+  <meta name="description" content="ToyToyNoRoyale: Meme-Projekt im Ödland. Skull, Hamster und die Community.">
   <title>ToyToyNoRoyale</title>
   <style>
-    :root { --bg:#100d0b; --card:#1b1612; --line:#3a2e24; --text:#f5efe8; --muted:#b5a89a; --orange:#ff8a1f; --blue:#3aa0ff; --red:#e0202f; }
+    :root {
+      --bg:#070504; --card:#130e0b; --line:#3b2616;
+      --text:#efe3d3; --muted:#a8937c;
+      --fire:#ff6a00; --ember:#ffb300; --blood:#c4121f; --ice:#3aa0ff;
+    }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    body {
+      margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--text); line-height:1.6;
+      background:
+        radial-gradient(ellipse at 50% -10%, #3a1608 0%, transparent 60%),
+        linear-gradient(#0b0705, var(--bg));
+      overflow-x:hidden;
+    }
     a { color:inherit; }
 
-    nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:12px 6vw; background:rgba(16,13,11,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-    .brand { font-weight:900; font-size:1.15rem; letter-spacing:.5px; background:linear-gradient(90deg,var(--orange),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
-    nav ul a { text-decoration:none; color:var(--muted); font-size:.95rem; }
-    nav ul a:hover { color:#fff; }
+    /* Asche und Funken */
+    #embers { position:fixed; inset:0; z-index:0; pointer-events:none; }
+    body::after {
+      content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
+      background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%);
+    }
+    nav, header, section, footer { position:relative; z-index:2; }
 
-    .hero { text-align:center; padding:70px 6vw 80px; background:radial-gradient(circle at 50% 10%, #3b2a1c 0%, var(--bg) 65%); }
-    .logo-frame { display:inline-block; background:#c9c9c9; border-radius:20px; padding:10px; box-shadow:0 0 40px rgba(255,138,31,.25), 0 0 60px rgba(58,160,255,.2); }
-    .logo-frame img { display:block; width:min(420px,78vw); border-radius:12px; }
-    .hero h1 { font-size:clamp(2.2rem,8vw,4.4rem); margin:28px 0 10px; background:linear-gradient(90deg,var(--orange),var(--red),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .hero p { font-size:1.2rem; color:var(--muted); max-width:620px; margin:0 auto 28px; }
-    .btn { display:inline-block; padding:14px 32px; background:linear-gradient(90deg,var(--orange),var(--red)); color:#fff; text-decoration:none; font-weight:700; border-radius:10px; transition:transform .15s, box-shadow .15s; }
-    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 26px rgba(224,32,47,.45); }
+    nav { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:12px 6vw; background:rgba(7,5,4,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .brand { font-family:Impact,"Arial Black",sans-serif; font-size:1.25rem; letter-spacing:2px; text-transform:uppercase; color:var(--fire); text-shadow:0 0 12px rgba(255,106,0,.7); }
+    nav ul { display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+    nav ul a { text-decoration:none; color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:2px; }
+    nav ul a:hover { color:var(--ember); text-shadow:0 0 10px var(--fire); }
 
-    section { padding:70px 6vw; max-width:1150px; margin:0 auto; }
-    h2 { font-size:2rem; margin:0 0 8px; }
-    .sub { color:var(--muted); margin:0 0 30px; }
+    /* Hero */
+    .hero {
+      min-height:92vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+      padding:60px 6vw;
+      background:
+        linear-gradient(rgba(7,5,4,.55), rgba(7,5,4,.95)),
+        url("images/1.jpg") center 20% / cover no-repeat;
+      border-bottom:2px solid var(--line);
+    }
+    .logo-frame { background:#bdbdbd; padding:8px; border:3px solid #000; box-shadow:0 0 0 2px var(--fire), 0 0 50px rgba(255,106,0,.5); transform:rotate(-2deg); }
+    .logo-frame img { display:block; width:min(380px,74vw); }
+    .hero h1 {
+      font-family:Impact,"Arial Black",sans-serif; text-transform:uppercase; letter-spacing:4px;
+      font-size:clamp(2.4rem,9vw,5.6rem); margin:30px 0 8px; color:var(--text);
+      text-shadow:0 0 8px var(--fire), 0 0 28px var(--blood), 3px 3px 0 #000;
+      animation:flicker 5s infinite;
+    }
+    .hero .tagline { color:var(--ember); text-transform:uppercase; letter-spacing:6px; font-size:.95rem; margin:0 0 14px; }
+    .hero p { max-width:620px; color:var(--muted); font-size:1.15rem; margin:0 auto 30px; }
+    .btn {
+      display:inline-block; padding:15px 38px; background:linear-gradient(180deg,var(--fire),var(--blood)); color:#fff; font-weight:800;
+      text-decoration:none; text-transform:uppercase; letter-spacing:3px; border:2px solid #000; box-shadow:0 0 22px rgba(255,106,0,.55);
+      clip-path:polygon(4% 0,100% 0,96% 100%,0 100%); transition:transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform:scale(1.05); box-shadow:0 0 40px rgba(255,106,0,.9); }
 
-    .chars { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
-    .char { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:transform .2s, border-color .2s; }
-    .char:hover { transform:translateY(-4px); border-color:var(--orange); }
-    .char .pic { height:380px; display:flex; align-items:center; justify-content:center; background:#26211c; }
-    .char img { width:100%; height:100%; object-fit:contain; display:block; }
-    .char .info { padding:18px 20px 22px; }
-    .char h3 { margin:0 0 6px; color:var(--orange); }
+    @keyframes flicker {
+      0%,18%,22%,62%,64%,100% { opacity:1; }
+      20%,63% { opacity:.65; }
+      21% { opacity:.9; }
+    }
+
+    section { padding:80px 6vw; max-width:1180px; margin:0 auto; }
+    h2 {
+      font-family:Impact,"Arial Black",sans-serif; font-size:2.3rem; text-transform:uppercase; letter-spacing:3px; margin:0 0 6px;
+      color:var(--text); text-shadow:0 0 14px rgba(255,106,0,.6);
+    }
+    h2::after { content:""; display:block; width:90px; height:4px; margin-top:8px; background:linear-gradient(90deg,var(--fire),transparent); }
+    .sub { color:var(--muted); margin:14px 0 34px; text-transform:uppercase; letter-spacing:2px; font-size:.85rem; }
+
+    /* Figuren */
+    .chars { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px; }
+    .char { background:var(--card); border:1px solid var(--line); position:relative; transition:transform .25s, box-shadow .25s, border-color .25s; }
+    .char::before { content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 60px rgba(0,0,0,.7); z-index:1; }
+    .char:hover { transform:translateY(-6px) rotate(-.4deg); border-color:var(--fire); box-shadow:0 0 34px rgba(255,106,0,.45); }
+    .char .pic { height:400px; background:#1a1410; overflow:hidden; }
+    .char img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; filter:contrast(1.1) saturate(.9) sepia(.15); transition:filter .3s, transform .5s; }
+    .char:hover img { filter:contrast(1.15) saturate(1.2); transform:scale(1.05); }
+    .char .info { padding:18px 22px 24px; position:relative; z-index:2; }
+    .char h3 { font-family:Impact,"Arial Black",sans-serif; text-transform:uppercase; letter-spacing:2px; margin:0 0 6px; color:var(--fire); }
     .char p { margin:0; color:var(--muted); }
-    .tag { display:inline-block; margin-top:10px; padding:3px 12px; border:1px solid var(--blue); color:var(--blue); border-radius:999px; font-size:.8rem; }
+    .tag { display:inline-block; margin-top:12px; padding:3px 12px; border:1px solid var(--ice); color:var(--ice); font-size:.75rem; text-transform:uppercase; letter-spacing:2px; }
 
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
-    .card h3 { margin:0 0 8px; color:var(--blue); }
+    /* Karten */
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
+    .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--fire); padding:24px; }
+    .card h3 { margin:0 0 8px; color:var(--ember); text-transform:uppercase; letter-spacing:2px; }
     .card p { margin:0; color:var(--muted); }
 
-    .videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
-    .videos video { width:100%; border-radius:14px; background:#000; border:1px solid var(--line); }
+    .videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
+    .videos video { width:100%; background:#000; border:1px solid var(--line); box-shadow:0 0 24px rgba(0,0,0,.8); }
 
-    .notice { background:#241a10; border:1px solid var(--orange); border-radius:14px; padding:22px; color:#ffd9ae; }
-    .notice strong { color:var(--orange); }
+    .notice { background:rgba(196,18,31,.12); border:2px dashed var(--blood); padding:22px; color:#ffcdb0; }
+    .notice strong { color:var(--blood); text-transform:uppercase; letter-spacing:2px; }
 
     .links { display:flex; flex-wrap:wrap; gap:14px; }
-    .links a { padding:12px 22px; background:var(--card); border:1px solid var(--line); border-radius:10px; text-decoration:none; }
-    .links a:hover { border-color:var(--blue); }
+    .links a { padding:13px 26px; background:var(--card); border:1px solid var(--line); text-decoration:none; text-transform:uppercase; letter-spacing:2px; font-size:.9rem; }
+    .links a:hover { border-color:var(--fire); color:var(--ember); box-shadow:0 0 18px rgba(255,106,0,.5); }
 
-    footer { text-align:center; padding:36px 6vw; color:var(--muted); border-top:1px solid var(--line); font-size:.9rem; }
-    footer a { margin:0 8px; }
+    footer { text-align:center; padding:40px 6vw; color:var(--muted); border-top:1px solid var(--line); font-size:.85rem; letter-spacing:1px; }
+    footer a { margin:0 10px; }
 
-    @media (max-width:640px) { nav ul { gap:12px; } nav ul a { font-size:.82rem; } .char .pic { height:320px; } }
+    @media (max-width:640px) {
+      nav ul { gap:12px; } nav ul a { font-size:.7rem; letter-spacing:1px; }
+      .char .pic { height:340px; }
+      .hero { min-height:84vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1 { animation:none; }
+      #embers { display:none; }
+    }
   </style>
 </head>
 <body>
+
+  <canvas id="embers"></canvas>
 
   <nav>
     <div class="brand">ToyToyNoRoyale</div>
@@ -78,82 +138,10 @@
       <img src="images/Logo-2.jpg" alt="Logo von ToyToyNoRoyale: Totenkopf mit Hut und gekreuzten Schwertern">
     </div>
     <h1>ToyToyNoRoyale</h1>
+    <p class="tagline">Willkommen im Ödland</p>
     <p>[Ein Satz, worum es bei eurem Meme-Projekt geht.]</p>
-    <a class="btn" href="#figuren">Die Figuren kennenlernen</a>
+    <a class="btn" href="#figuren">Die Überlebenden</a>
   </header>
 
   <section id="figuren">
-    <h2>Die Figuren</h2>
-    <p class="sub">Das sind die Hauptakteure</p>
-    <div class="chars">
-      <article class="char">
-        <div class="pic"><img src="images/1.jpg" alt="Skull, Hauptfigur mit zwei leuchtenden Schwertern"></div>
-        <div class="info">
-          <h3>[Name: Skull]</h3>
-          <p>[Kurze Beschreibung: Wer ist Skull und was macht ihn besonders?]</p>
-          <span class="tag">Hauptfigur</span>
-        </div>
-      </article>
-      <article class="char">
-        <div class="pic"><img src="images/Hamster-4bein001.jpg" alt="Der kleine rote Hamster"></div>
-        <div class="info">
-          <h3>[Name: Hamster klein]</h3>
-          <p>[Kurze Beschreibung: Der Hamster auf vier Beinen.]</p>
-          <span class="tag">Hamster</span>
-        </div>
-      </article>
-      <article class="char">
-        <div class="pic"><img src="images/Scharlachrote-Fuchsdame-mit-Narbenauge.jpg" alt="Der große rote Hamster mit Narbe am Auge"></div>
-        <div class="info">
-          <h3>[Name: Hamster groß]</h3>
-          <p>[Kurze Beschreibung: Die große Form mit Narbe und Ohrring.]</p>
-          <span class="tag">Hamster</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="projekt">
-    <h2>Das Projekt</h2>
-    <p class="sub">Worum es bei ToyToyNoRoyale geht</p>
-    <div class="grid">
-      <div class="card"><h3>Die Idee</h3><p>[Wie ist das Meme entstanden?]</p></div>
-      <div class="card"><h3>Die Community</h3><p>[Wer macht mit und was verbindet euch?]</p></div>
-      <div class="card"><h3>Das Team</h3><p>[Name, Name und Fipsy, wer ihr seid.]</p></div>
-    </div>
-  </section>
-
-  <section id="videos">
-    <h2>Videos</h2>
-    <p class="sub">Clips aus der Community</p>
-    <div class="videos">
-      <video controls preload="metadata"><source src="videos/clip1.mp4" type="video/mp4"></video>
-      <video controls preload="metadata"><source src="videos/clip2.mp4" type="video/mp4"></video>
-    </div>
-  </section>
-
-  <section id="hinweis">
-    <div class="notice">
-      <strong>Wichtiger Hinweis:</strong> ToyToyNoRoyale ist ein Unterhaltungs- und Meme-Projekt. Diese Seite ist weder Anlageberatung noch ein Angebot zum Kauf von Kryptowerten. Kryptowerte sind hochspekulativ, ein Totalverlust ist möglich. Es gibt keine Gewinn- oder Wertversprechen.
-    </div>
-  </section>
-
-  <section id="community">
-    <h2>Community</h2>
-    <p class="sub">Hier findest du uns</p>
-    <div class="links">
-      <a href="#">Twitch</a>
-      <a href="#">Discord</a>
-      <a href="#">X</a>
-      <a href="#">TikTok</a>
-    </div>
-  </section>
-
-  <footer>
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-    <p>&copy; 2026 ToyToyNoRoyale</p>
-  </footer>
-
-</body>
-</html>
+    <h2>Die Überlebend
