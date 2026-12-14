@@ -22,7 +22,6 @@
     }
     a { color:inherit; }
 
-    /* Asche und Funken */
     #embers { position:fixed; inset:0; z-index:0; pointer-events:none; }
     body::after {
       content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
@@ -37,19 +36,16 @@
     nav ul a:hover { color:var(--ember); text-shadow:0 0 10px var(--fire); }
 
     /* Hero */
-    .hero {
-      min-height:92vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
-      padding:60px 6vw;
-      background:
-        linear-gradient(rgba(7,5,4,.55), rgba(7,5,4,.95)),
-        url("images/1.jpg") center 20% / cover no-repeat;
-      border-bottom:2px solid var(--line);
-    }
-    .logo-frame { background:#bdbdbd; padding:8px; border:3px solid #000; box-shadow:0 0 0 2px var(--fire), 0 0 50px rgba(255,106,0,.5); transform:rotate(-2deg); }
-    .logo-frame img { display:block; width:min(380px,74vw); }
+    .hero { text-align:center; padding:0 0 70px; border-bottom:2px solid var(--line); }
+    .hero-banner { position:relative; width:100%; height:clamp(260px, 42vw, 620px); overflow:hidden; border-bottom:3px solid var(--fire); box-shadow:0 10px 60px rgba(255,106,0,.35); }
+    .hero-banner img.cover { width:100%; height:100%; object-fit:cover; object-position:50% 40%; display:block; }
+    .hero-banner::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(7,5,4,.35) 0%, transparent 30%, transparent 60%, rgba(7,5,4,.95) 100%); pointer-events:none; }
+    .hero-content { position:relative; margin-top:-70px; padding:0 6vw; z-index:3; }
+    .logo-frame { display:inline-block; background:#bdbdbd; padding:6px; border:3px solid #000; box-shadow:0 0 0 2px var(--fire), 0 0 40px rgba(255,106,0,.55); transform:rotate(-2deg); }
+    .logo-frame img { display:block; width:min(190px,40vw); }
     .hero h1 {
       font-family:Impact,"Arial Black",sans-serif; text-transform:uppercase; letter-spacing:4px;
-      font-size:clamp(2.4rem,9vw,5.6rem); margin:30px 0 8px; color:var(--text);
+      font-size:clamp(2.4rem,9vw,5.6rem); margin:26px 0 8px; color:var(--text);
       text-shadow:0 0 8px var(--fire), 0 0 28px var(--blood), 3px 3px 0 #000;
       animation:flicker 5s infinite;
     }
@@ -89,7 +85,6 @@
     .char p { margin:0; color:var(--muted); }
     .tag { display:inline-block; margin-top:12px; padding:3px 12px; border:1px solid var(--ice); color:var(--ice); font-size:.75rem; text-transform:uppercase; letter-spacing:2px; }
 
-    /* Karten */
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
     .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--fire); padding:24px; }
     .card h3 { margin:0 0 8px; color:var(--ember); text-transform:uppercase; letter-spacing:2px; }
@@ -111,7 +106,8 @@
     @media (max-width:640px) {
       nav ul { gap:12px; } nav ul a { font-size:.7rem; letter-spacing:1px; }
       .char .pic { height:340px; }
-      .hero { min-height:84vh; }
+      .hero-banner { height:300px; }
+      .hero-banner img.cover { object-position:52% 40%; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero h1 { animation:none; }
@@ -134,14 +130,13 @@
   </nav>
 
   <header class="hero">
-    <div class="logo-frame">
-      <img src="images/Logo-2.jpg" alt="Logo von ToyToyNoRoyale: Totenkopf mit Hut und gekreuzten Schwertern">
+    <div class="hero-banner">
+      <img class="cover" src="images/Begegnung-im-Sturmlicht.jpg" alt="Skull mit Hut und leuchtenden Schwertern begegnet dem kleinen roten Hamster vor einem brennenden Sturmhimmel">
     </div>
-    <h1>ToyToyNoRoyale</h1>
-    <p class="tagline">Willkommen im Ödland</p>
-    <p>[Ein Satz, worum es bei eurem Meme-Projekt geht.]</p>
-    <a class="btn" href="#figuren">Die Überlebenden</a>
-  </header>
-
-  <section id="figuren">
-    <h2>Die Überlebend
+    <div class="hero-content">
+      <div class="logo-frame">
+        <img src="images/Logo-2.jpg" alt="Logo von ToyToyNoRoyale: Totenkopf mit Hut und gekreuzten Schwertern">
+      </div>
+      <h1>ToyToyNoRoyale</h1>
+      <p class="tagline">Willkommen im Ödland</p>
+      <p>[Ein
